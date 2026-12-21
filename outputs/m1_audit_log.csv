@@ -1,0 +1,8 @@
+step,rows_before,rows_after,rows_delta,unique_order_ids_before,unique_order_ids_after,unique_order_ids_delta,detail
+01_raw_load,340249,340249,0,336547,336547,0,"Loaded orders.csv (238025 app, 102224 legacy_pos)"
+02_fix_timezones_ist,340249,340249,0,336547,336547,0,Converted 102224 legacy_pos UTC timestamps and 238025 app (ISO YYYY-MM-DD HH:MM:SS IST) timestamps to Asia/Kolkata; prevented 17710 legacy_pos night-bucket misclassifications (0 NaT).
+03_standardize_cities,340249,340249,0,336547,336547,0,"Mapped 13 raw city spellings to 4 canonical cities (Bengaluru, Mumbai, Gurugram, Hyderabad); 0 mismatches vs stores.csv."
+04_remove_test_orders,340249,339332,-917,336547,335647,-900,"Removed 917 test rows (900 unique order_ids; all GMV=Rs 1.0, absent from customers.csv)."
+05_deduplicate_order_id,339332,335647,-3685,335647,335647,0,"Dropped 3685 duplicate rows (dropped: {'legacy_pos': 1852, 'app': 1833}; kept among dup pairs: {'app': 3376, 'legacy_pos': 309}; includes 123 duplicate REFUNDED pairs). Prefer app > legacy_pos."
+06_link_refunds_and_keep_statuses,335647,335647,0,335647,335647,0,"Kept all statuses transparently: {'DELIVERED': 316981, 'REFUNDED': 10005, 'CANCELLED': 8661}. Linked 10005 REFUNDED rows (0 unlinked). Note: 1357 night-order refunds are timestamped 6 hrs later in 06:00-09:59 IST."
+07_enrich_reference_tables,335647,335647,0,335647,335647,0,"Joined stores, customers, experiment_assignment, rider costs (0 nulls). Added IST hour_band, week_num, exp_week, on_time SLA flag."

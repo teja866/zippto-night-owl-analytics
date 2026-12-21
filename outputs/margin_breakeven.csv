@@ -1,0 +1,13 @@
+city,pricing_regime,orders,avg_orders_per_store_night,avg_variable_cm,avg_variable_cm_after_refund,breakeven_orders_per_store_night,breakeven_orders_after_refund,gap_vs_breakeven,cm_per_order_at_current_vol,cm_per_order_after_refund_at_vol,is_margin_positive
+Bengaluru,Blended (actual),10070,44.96,49.39,46.47,46.6,49.5,-1.6,-1.77,-4.69,False
+Bengaluru,Control (Rs 25 fee),4731,44.96,61.83,58.82,37.2,39.1,7.8,10.67,7.65,True
+Bengaluru,Free Delivery (Rs 0 fee),5339,44.96,38.37,35.53,59.9,64.7,-15.0,-12.79,-15.63,False
+Gurugram,Blended (actual),5239,23.39,47.68,44.85,48.2,51.3,-24.8,-50.65,-53.49,False
+Gurugram,Control (Rs 25 fee),2385,23.39,61.08,58.06,37.7,39.6,-14.3,-37.26,-40.28,False
+Gurugram,Free Delivery (Rs 0 fee),2854,23.39,36.49,33.82,63.0,68.0,-39.6,-61.85,-64.52,False
+Hyderabad,Blended (actual),5061,22.59,49.65,47.12,46.3,48.8,-23.7,-52.14,-54.67,False
+Hyderabad,Control (Rs 25 fee),2406,22.59,63.28,61.1,36.3,37.6,-13.8,-38.52,-40.7,False
+Hyderabad,Free Delivery (Rs 0 fee),2655,22.59,37.31,34.46,61.6,66.7,-39.1,-64.49,-67.34,False
+Mumbai,Blended (actual),8973,40.06,48.01,45.08,47.9,51.0,-7.9,-9.41,-12.34,False
+Mumbai,Control (Rs 25 fee),4067,40.06,61.93,58.96,37.1,39.0,2.9,4.52,1.54,True
+Mumbai,Free Delivery (Rs 0 fee),4906,40.06,36.47,33.57,63.1,68.5,-23.0,-20.95,-23.85,False

@@ -1,0 +1,21 @@
+# Raw data must NOT be committed to GitHub
+data/
+*.csv.bak
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+
+# Streamlit local secrets
+.streamlit/secrets.toml
