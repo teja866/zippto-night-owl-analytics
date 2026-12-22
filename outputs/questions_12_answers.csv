@@ -1,0 +1,13 @@
+id,category,question,headline_metric,answer
+Q01,Scale,How many delivered orders are there after cleaning (all 16 weeks)?,"316,981 delivered orders","316,981 unique delivered orders across all 16 weeks (2026-08-03 to 2026-11-22 IST) after cleaning."
+Q02,City Revenue,What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.,#1 Bengaluru (Rs 3.21 Cr),"Net GMV since launch (GMV - linked refunds): #1 Bengaluru (Rs 3.21 Cr), #2 Mumbai (Rs 2.92 Cr), #3 Gurugram (Rs 1.70 Cr), #4 Hyderabad (Rs 1.68 Cr)."
+Q03,Night Share,What share of orders since launch are night orders (%)?,16.89%,"29,343 of 173,726 delivered orders since launch (16.89%) were placed 00:00-03:59 IST."
+Q04,AOV,What is the average order value (GMV) of night orders and of day orders since launch?,Night Rs 475.08 | Day Rs 575.30,"Since launch: Night AOV = Rs 475.08 (29,343 orders) vs Day AOV = Rs 575.30 (144,383 orders)."
+Q05,SLA,What is the on-time % (delivered within promised minutes) for night and day orders since launch?,Night 80.31% | Day 66.58%,"Since launch: Night on-time = 80.31% (15 min promise, avg 12.51 min) vs Day = 66.58% (10 min promise, avg 9.12 min)."
+Q06,Unit Economics,What is the contribution margin per order for night and for day orders since launch (incl. zero-order nights)?,Night Rs -21.52 | Day Rs +97.17,Since launch (incl. 0 zero-order nights): Night CM = Rs -21.52/order (var CM Rs +48.71 - Rs 70.23 store cost) vs Day CM = Rs +97.17/order.
+Q07,City Margin,Which city has the most negative contribution margin per night order?,Hyderabad (Rs -52.14/ord),"Hyderabad has the most negative night CM/order at Rs -52.14 (5,061 orders; total Rs -263,896)."
+Q08,Retention,"What is the night repeat rate: of customers with >=1 night order since launch, what % placed 2+?",85.72%,"7,687 of 8,968 night buyers (85.72%) placed 2+ night orders since launch."
+Q09,Refunds,What is the refund rate (refunded GMV as % of GMV) for night and day orders since launch?,Night 2.72% | Day 1.81%,"Refunded GMV as % of gross GMV since launch: Night = 2.72% (Rs 378,998) vs Day = 1.81% (Rs 1,503,783)."
+Q10,Data Quality,How many duplicate order rows did you remove?,"3,685 rows removed","Removed 3,685 duplicate order rows after filtering test orders (preferring app > legacy_pos; 3,702 raw duplicate rows incl. 17 test duplicates)."
+Q11,Data Quality,How many raw rows have timestamps stamped in UTC?,"102,224 UTC rows (30.04%)","102,224 of 340,249 raw rows (30.04%) are stamped in UTC (`legacy_pos` ISO `Z`)."
+Q12,Experiment,Experiment: night orders per assigned user (free_delivery vs control) since launch and % lift?,+14.85% lift,"Since launch: free_delivery = 0.7467 night orders/user (15,754 / 21,098) vs control = 0.6501 (13,589 / 20,902) — +14.85% lift."

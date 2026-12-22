@@ -1,0 +1,14 @@
+metric,unit,n_control,n_free_delivery,control_mean,free_delivery_mean,diff,rel_lift_pct,ci_95_low,ci_95_high,p_value,significant_5pct
+"Night conversion rate (ITT, all 42k users)",proportion,20902,21098,0.21175,0.21528,0.00353,1.67,-0.00431,0.01137,0.3772794577213896,False
+Night orders / assigned user (ITT),orders/user,20902,21098,0.6501,0.7467,0.0966,14.85,0.067,0.1262,1.6609750493178342e-10,True
+Night orders / active night buyer,orders/buyer,4426,4542,3.0703,3.4685,0.3982,12.97,0.3291,0.4674,2.17114614430823e-29,True
+"Night AOV (order-level, Rs)",INR/order,13589,15754,474.5427,475.5359,0.9932,0.21,-4.1892,6.1756,0.7071809123366546,False
+"Night AOV (user-mean cluster-safe, Rs)",INR/buyer,4426,4542,474.338,473.893,-0.445,-0.09,-6.448,5.5579,0.8844623442198324,False
+"Night GMV / assigned user (ITT, Rs)",INR/user,20902,21098,308.5141,355.0855,46.5714,15.1,32.0306,61.1122,3.4732845146968095e-10,True
+"Night Variable CM / order (before fixed, Rs)",INR/order,13589,15754,61.9853,37.2584,-24.7269,-39.89,-25.8627,-23.5911,0.0,True
+"Night Variable CM / assigned user (ITT, Rs)",INR/user,20902,21098,40.2984,27.8211,-12.4774,-30.96,-14.1554,-10.7993,5.50278393640362e-48,True
+Night Allocated CM / order (Rs)*,INR/order,13589,15754,-8.3149,-32.9137,-24.5987,295.84,-25.8884,-23.3091,9.307166993739613e-299,True
+"Night Allocated CM / assigned user (ITT, Rs)*",INR/user,20902,21098,-5.4058,-24.5768,-19.1711,354.64,-20.5,-17.8421,4.880992627371461e-174,True
+Night CM after refund / order (Rs)*,INR/order,13589,15754,-11.1702,-35.7434,-24.5733,219.99,-25.8818,-23.2648,6.700942572532497e-290,True
+Post-launch DAY orders / assigned user (spillover),orders/user,20902,21098,3.4213,3.4539,0.0326,0.95,-0.026,0.0912,0.2751700305902763,False
+"Post-launch DAY CM / assigned user (spillover, Rs)",INR/user,20902,21098,331.5372,336.5496,5.0124,1.51,-1.0687,11.0934,0.10619852061643004,False

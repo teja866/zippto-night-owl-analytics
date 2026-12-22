@@ -1,0 +1,8 @@
+check,control_value,free_delivery_value,test,stat,p_value,passed
+SRM (50/50 user split),"20,902 (49.77%)","21,098 (50.23%)",Chi-square GOF,0.9147,0.3389,True
+City distribution balance,4 cities,4 cities,Chi-square independence,2.4062,0.4925,True
+Pre-launch signup tenure (days),256.569,253.617,Welch t-test,-2.9516,0.0088,False
+Pre-launch active user rate,0.858,0.868,Welch t-test,0.0105,0.0017,False
+Pre-launch orders / user,3.414,3.408,Welch t-test,-0.0065,0.8257,True
+Pre-launch GMV / user (Rs),1972.911,1961.779,Welch t-test,-11.1312,0.5337,True
+Pre-launch CM / user (Rs),333.569,331.398,Welch t-test,-2.171,0.4845,True
