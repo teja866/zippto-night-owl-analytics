@@ -7,7 +7,7 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 > - At the **₹25 control fee**, **Bengaluru (`+₹10.67/ord`)** and **Mumbai (`+₹4.52/ord`)** turn profitable, while **Hyderabad (`−₹52.14/ord` blended — worst city)** and Gurugram need hub consolidation (`4 → 2` stores).
 > - Headline **`+14.85%`** free-delivery order lift decayed linearly at **`−4.26 pp/week`** (`R² = 0.81, p = 0.0022`) from **`+36.6%` (Week 1)** to **`−0.03%` (Week 8, `p = 0.994`)**, while destroying **`₹24.73/order`** in variable margin.
 
-![Zippto Night Owl — M3 SQL & M4 A/B Experiment Summary](docs/sample_m3_m4_summary.png)
+![Zippto Night Owl — Live Dashboard Overview](docs/screenshots/01_overview.png)
 
 ---
 
@@ -24,7 +24,40 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 | **M7 — AI Judgment** | `docs/ai_judgment.md` | Full record of AI usage, inline assertions, pandas vs DuckDB reconciliation, and **7 concrete mistakes/data traps caught & fixed**. |
 | **Bonus (+30 pts)** | `src/05_bonus_analysis.py`, `outputs/bonus_*.csv`, `app.py` (*Bonus & AI* tab) | **DiD Halo Check:** `−0.053` day ord/user (`p = 0.089`, no daytime halo). **4-Wk OLS Forecast** (`2026-11-23 → 2026-12-20`): **`13,766` orders** (`~492/night`, `MAPE 2.95%`). **Ask the Data:** safe read-only `SELECT`-only DuckDB SQL (`LIMIT 200`). |
 
+---
+
+## Live Dashboard Pages (6-Page Streamlit App)
+
+Every screenshot below is captured directly from the live dark-mode **Obsidian + Crimson** Streamlit dashboard (`app.py`):
+
+### 1. Unit Economics (M2)
+Hour-by-hour contribution margin, city × fee-regime comparison, and the 16-store night-enabled economics ledger.
+![Unit Economics Page](docs/screenshots/02_unit_economics.png)
+
+### 2. Official 12 Business Questions (M3 · DuckDB SQL)
+All 12 `questions.md` answers in one reproducible table with an interactive DuckDB SQL & result inspector.
+![12 Questions Page](docs/screenshots/03_12_questions.png)
+
+### 3. A/B Experiment & Novelty Decay (M4)
+Weekly novelty decay cliff (`+36.6%` → `−0.03%`), ITT treatment effects with 95% CIs, SRM/balance checks, and city splits.
+![Experiment Page](docs/screenshots/04_experiment.png)
+
+### 4. Data Quality & Audit Trail (M1)
+Row-by-row cleaning audit log (`outputs/m1_audit_log.csv`), clean status donut, and transparent rule summary.
+![Data Quality Page](docs/screenshots/05_data_quality.png)
+
+### 5. Bonus Analyses, M7 AI Judgment & Read-Only SQL
+DiD day-order halo check, 4-week OLS night demand forecast with 95% PI, M7 mistakes caught, and safe `SELECT`-only SQL runner.
+![Bonus and AI Page](docs/screenshots/06_bonus_ai.png)
+
+<details>
+<summary><b>Milestone Summary Graphics (M1–M4 Static Infographics)</b></summary>
+
 ![Zippto Night Owl — M1 Data Quality & M2 Unit Economics Summary](docs/sample_m1_m2_summary.png)
+
+![Zippto Night Owl — M3 SQL & M4 A/B Experiment Summary](docs/sample_m3_m4_summary.png)
+
+</details>
 
 ---
 
@@ -61,8 +94,15 @@ zippto-night-owl-analytics/
 │   ├── ai_judgment.md                # M7 — AI usage, checks & 7 mistakes caught
 │   ├── cfo_memo.md                   # M6 — Markdown source for 1-page memo
 │   ├── cfo_memo_and_report.pdf       # M6 — Strictly 1-page CFO memo PDF
-│   ├── sample_m1_m2_summary.png      # M1 & M2 visual summary
-│   └── sample_m3_m4_summary.png      # M3 & M4 visual summary
+│   ├── sample_m1_m2_summary.png      # M1 & M2 static summary graphic
+│   ├── sample_m3_m4_summary.png      # M3 & M4 static summary graphic
+│   └── screenshots/                  # Actual live Streamlit dashboard captures
+│       ├── 01_overview.png
+│       ├── 02_unit_economics.png
+│       ├── 03_12_questions.png
+│       ├── 04_experiment.png
+│       ├── 05_data_quality.png
+│       └── 06_bonus_ai.png
 ├── sql/
 │   └── m3_12_questions.sql           # M3 — Single source of truth (DuckDB SQL)
 ├── src/
