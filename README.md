@@ -5,6 +5,8 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 [![Live Streamlit Dashboard](https://img.shields.io/badge/Live%20Dashboard-Streamlit%20Cloud-E50914?style=for-the-badge&logo=streamlit&logoColor=white)](https://zippto-night-owl-analytics-5kapqj6enz9ibzahpvl9u3.streamlit.app/)
 [![Public Report PDF](https://img.shields.io/badge/Report%20PDF-4--Page%20Memo%20%26%20Q01--Q12-0F172A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/teja866/zippto-night-owl-analytics/blob/main/docs/cfo_memo_and_report.pdf)
 
+**Author:** `B V B S N D S GNANA TEJA` · GitHub: [`@teja866`](https://github.com/teja866)
+
 > **Executive Verdict:** **Do NOT roll out Free Night Delivery.** Keep Night Owl selective with a **₹25 delivery fee**:
 > - Blended night CM is **`−₹21.52/order`** vs Day **`+₹97.17/order`** since launch — driven by `₹2,300/store-night` fixed cost (variable CM is **`+₹48.71/order`** before fixed store cost).
 > - At the **₹25 control fee**, **Bengaluru (`+₹10.67/ord`)** and **Mumbai (`+₹4.52/ord`)** turn profitable, while **Hyderabad (`−₹52.14/ord` blended — worst city)** and Gurugram need hub consolidation (`4 → 2` stores).

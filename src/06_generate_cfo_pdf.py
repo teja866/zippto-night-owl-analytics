@@ -33,6 +33,7 @@ DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
 LIVE_DASHBOARD_URL = "https://zippto-night-owl-analytics-5kapqj6enz9ibzahpvl9u3.streamlit.app/"
 GITHUB_REPO_URL = "https://github.com/teja866/zippto-night-owl-analytics"
+AUTHOR_NAME = "B V B S N D S GNANA TEJA"
 
 
 def ascii_safe(text: object) -> str:
@@ -93,11 +94,15 @@ class ReportPDF(FPDF):
         self.set_line_width(0.25)
         self.line(11, 283.5, 199, 283.5)
         self.set_xy(11, 285)
-        self.set_font("Helvetica", "", 5.95)
+        self.set_font("Helvetica", "", 5.75)
         self.set_text_color(100, 116, 139)
-        self.cell(132, 4, ascii_safe(f"Zippto Night Owl (v1.1)  |  Live App: {LIVE_DASHBOARD_URL}"))
-        self.set_xy(144, 285)
-        self.cell(55, 4, ascii_safe(page_label), align="R")
+        self.cell(
+            136,
+            4,
+            ascii_safe(f"(c) 2026 {AUTHOR_NAME}  |  github.com/teja866  |  App: {LIVE_DASHBOARD_URL}"),
+        )
+        self.set_xy(148, 285)
+        self.cell(51, 4, ascii_safe(page_label), align="R")
 
 
 def make_charts(tmp_dir: Path) -> tuple[Path, Path]:
@@ -278,7 +283,7 @@ def build_page1_cfo_memo(pdf: ReportPDF, c1_path: Path, c2_path: Path) -> None:
     pdf.set_text_color(148, 163, 184)
     pdf.cell(
         0, 5,
-        "TO: Chief Financial Officer   |   FROM: Data Analytics (Round 2)   |   "
+        f"TO: Chief Financial Officer   |   FROM: {AUTHOR_NAME}   |   "
         "WINDOW: 3 Aug - 22 Nov 2026 (IST)   |   SCOPE: 335,647 Clean Orders",
         new_x="LMARGIN", new_y="NEXT",
     )
@@ -445,7 +450,7 @@ def build_page1_cfo_memo(pdf: ReportPDF, c1_path: Path, c2_path: Path) -> None:
             f"Repo: {GITHUB_REPO_URL}  |  Live App: {LIVE_DASHBOARD_URL}"
         )
     )
-    pdf.draw_footer("Page 1 of 4  |  Strictly 1-Page Executive CFO Memo")
+    pdf.draw_footer("Page 1 of 4  |  1-Page CFO Memo")
 
 
 def build_page2_m1_m2(pdf: ReportPDF, hour_chart_path: Path) -> None:
@@ -553,7 +558,7 @@ def build_page2_m1_m2(pdf: ReportPDF, hour_chart_path: Path) -> None:
         "YES selectively at the Rs 25 control fee in Bengaluru (+Rs 10.67/ord, 45.0 vs 37.2 BE) and Mumbai (+Rs 4.52/ord, 40.1 vs 37.1 BE)."
     )
 
-    pdf.draw_footer("Page 2 of 4  |  M1 Data Quality & M2 Unit Economics")
+    pdf.draw_footer("Page 2 of 4  |  M1 Audit & M2 Economics")
 
 
 def build_page3_m3_questions(pdf: ReportPDF) -> None:
@@ -616,7 +621,7 @@ def build_page3_m3_questions(pdf: ReportPDF) -> None:
         "Every headline metric in Q01-Q12 matches 100% across DuckDB SQL (src/03_questions_12.py), pandas (src/01-04), the CFO Memo (Page 1), and the live Streamlit dashboard."
     )
 
-    pdf.draw_footer("Page 3 of 4  |  M3 Official 12 Business Questions (DuckDB SQL)")
+    pdf.draw_footer("Page 3 of 4  |  M3 12 Questions (SQL)")
 
 
 def build_page4_m4_bonus_m7(pdf: ReportPDF) -> None:
@@ -759,7 +764,7 @@ def build_page4_m4_bonus_m7(pdf: ReportPDF) -> None:
     )
 
     assert y < 282.0, f"Page 4 bottom y={y:.1f} collided with footer!"
-    pdf.draw_footer("Page 4 of 4  |  M4 Experiment, Bonus Analyses & M7 AI Judgment")
+    pdf.draw_footer("Page 4 of 4  |  M4, Bonus & M7 AI Log")
 
 
 def build_pdf() -> Path:
@@ -771,6 +776,10 @@ def build_pdf() -> Path:
     pdf = ReportPDF(orientation="P", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=False)
     pdf.set_margins(11, 10, 11)
+    pdf.set_title("Zippto Night Owl Analytics - Executive CFO Memo & Report")
+    pdf.set_author(AUTHOR_NAME)
+    pdf.set_subject(f"Round 2 Data Analyst Submission by {AUTHOR_NAME} ({GITHUB_REPO_URL})")
+    pdf.set_creator(f"{AUTHOR_NAME} - Python / fpdf2")
 
     build_page1_cfo_memo(pdf, c1_path, c2_path)
     assert pdf.page_no() == 1, f"Page 1 CFO memo overflowed to {pdf.page_no()} pages!"
