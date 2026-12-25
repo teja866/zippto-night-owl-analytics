@@ -1,0 +1,13 @@
+{
+  "model": "OLS (linear trend + day-of-week dummies) fit on settled Weeks 3-8 (42 nights)",
+  "trend_orders_per_day": -0.668,
+  "in_sample_mae": 15.0,
+  "in_sample_mape_pct": 2.95,
+  "wk7_8_avg_orders_per_night": 507.5,
+  "forecast_4wk_total_orders": 13766,
+  "forecast_4wk_avg_per_night": 491.7,
+  "forecast_4wk_ci_low_total": 12372,
+  "forecast_4wk_ci_high_total": 15160,
+  "forecast_start": "2026-11-23",
+  "forecast_end": "2026-12-20"
+}

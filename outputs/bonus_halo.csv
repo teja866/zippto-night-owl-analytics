@@ -1,0 +1,4 @@
+metric,night_users_n,non_night_users_n,night_user_pre,night_user_post,night_user_delta,non_night_pre,non_night_post,non_night_delta,did_estimate,ci_95_low,ci_95_high,p_value,total_incremental_or_lost
+Day orders / user (8 wks),8968,33032,3.454,3.439,-0.015,3.399,3.437,0.038,-0.053,-0.114,0.008,0.08889780166648435,-475.0
+"Day GMV / user (Rs, 8 wks)",8968,33032,1991.079,1976.545,-14.534,1960.868,1978.021,17.153,-31.687,-70.571,7.196,0.1102327268951377,-284170.0
+"Day CM / user (Rs, 8 wks)",8968,33032,336.187,333.882,-2.305,331.472,334.102,2.63,-4.935,-11.903,2.034,0.1651657889906647,-44256.0

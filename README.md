@@ -1,44 +1,34 @@
-# Zippto Night Owl Analytics — Milestones 1–4 (M1 + M2 + M3 + M4)
+# Zippto Night Owl Analytics — Complete Round 2 Submission (`v1.1`)
 
-Clean, modular, walkthrough-ready Python + DuckDB analytics pipeline for **Zippto Night Owl** (`00:00–03:59 IST`), **Dataset `v1.1`** (`2026-08-03 → 2026-11-22 IST`, launch `2026-09-28`).
+End-to-end profitability, data quality, official DuckDB SQL answers (`questions.md`), A/B experiment readout, strictly 1-page CFO memo PDF, M7 AI judgment log, Bonus analyses, and live dark-mode **Streamlit** dashboard for **Zippto Night Owl** (`00:00–03:59 IST`, Dataset **`v1.1`**, `2026-08-03 → 2026-11-22 IST`, launch `2026-09-28`).
 
-> **Current Push Scope:** **M1 (Data Quality)**, **M2 (Unit Economics)**, **M3 (12 Official DuckDB SQL Questions)**, and **M4 (Free Delivery A/B Experiment & Novelty Decay Readout)**. Raw CSVs in `data/` are excluded via `.gitignore`.
+> **Executive Verdict:** **Do NOT roll out Free Night Delivery.** Keep Night Owl selective with a **₹25 delivery fee**:
+> - Blended night CM is **`−₹21.52/order`** vs Day **`+₹97.17/order`** since launch — driven by `₹2,300/store-night` fixed cost (variable CM is **`+₹48.71/order`** before fixed store cost).
+> - At the **₹25 control fee**, **Bengaluru (`+₹10.67/ord`)** and **Mumbai (`+₹4.52/ord`)** turn profitable, while **Hyderabad (`−₹52.14/ord` blended — worst city)** and Gurugram need hub consolidation (`4 → 2` stores).
+> - Headline **`+14.85%`** free-delivery order lift decayed linearly at **`−4.26 pp/week`** (`R² = 0.81, p = 0.0022`) from **`+36.6%` (Week 1)** to **`−0.03%` (Week 8, `p = 0.994`)**, while destroying **`₹24.73/order`** in variable margin.
 
 ![Zippto Night Owl — M3 SQL & M4 A/B Experiment Summary](docs/sample_m3_m4_summary.png)
 
 ---
 
-## Executive Headline (So Far)
-> **Do NOT roll out Free Night Delivery.** Keep Night Owl selective with a **₹25 delivery fee**:
-> - Blended night CM is **`−₹21.52/order`** vs Day **`+₹97.17/order`** since launch — driven by `₹2,300/store-night` fixed cost (variable CM is **`+₹48.71/order`**).
-> - At the **₹25 control fee**, **Bengaluru (`+₹10.67/ord`)** and **Mumbai (`+₹4.52/ord`)** turn profitable, while **Hyderabad (`−₹52.14/ord` blended — worst city)** and Gurugram need hub consolidation (`4 → 2` stores).
-> - Headline **`+14.85%`** free-delivery order lift decayed linearly at **`−4.26 pp/week`** (`R² = 0.81, p = 0.0022`) from **`+36.6%` (Week 1)** to **`−0.03%` (Week 8, `p = 0.994`)**, while destroying **`₹24.73/order`** in variable margin.
+## All Milestones Complete (M1–M7 + Bonus)
 
----
-
-## What We Have Completed
-
-### Step 1 — M1: Data Quality & Cleaning (`src/01_clean_data.py`)
-Logs exact row counts and unique `order_id` counts before and after every fix to [`outputs/m1_audit_log.csv`](outputs/m1_audit_log.csv):
-- **Mixed timezone fix (`UTC → IST`):** Converted **`102,224`** `legacy_pos` ISO UTC (`Z`) and **`238,025`** `app` IST (`YYYY-MM-DD HH:MM:SS`) timestamps to `Asia/Kolkata`, preventing **`17,710`** night-window misclassifications (`0 NaT`).
-- **City standardization:** Mapped `13` raw spellings (`BLR`, `Bangalore`, `Bombay`, `Gurgaon`, `Hyd`, etc.) into 4 canonical cities (`0` mismatches vs `stores.csv`).
-- **Test removal & dedup:** Removed **`917`** test orders (`GMV = ₹1.0`) and **`3,685`** duplicate rows after test filtering (preferring `app > legacy_pos`; `3,702` raw dup rows incl. `17` test dups).
-- **Transparent status & refund handling:** Kept `DELIVERED` (`316,981`), `REFUNDED` (`10,005`), and `CANCELLED` (`8,661`) rows in `orders_clean.parquet`, linking every `-R` row to its parent order (`1,357` night refunds shifted **+6 hrs** into `06:00–09:59 IST`).
-
-### Step 2 — M2: Unit Economics & Margin Analysis (`src/02_unit_economics.py`)
-Using `cost_sheet.json` (`22%` goods margin, `₹7` packaging, `₹2,300/store-night`) and `cost_rider_by_hour.csv` (`₹58` night):
-```text
-net_revenue         = 0.22 * (gmv - discount) + delivery_fee
-variable_cm         = net_revenue - rider_cost_per_order - packaging_cost
-contribution_margin = variable_cm - store_night_cost_alloc
-```
-- Built complete **`896` store-night ledger** (`16` night-enabled stores × `56` launch nights = **`₹20,60,800.00`** exact, `0` zero-order nights, division-by-zero guard retained).
-- Night CM = **`−₹21.52/ord`** gross (**`−₹24.36`** after 22% refund reversal; **`−₹34.44`** if Zippto absorbs 100% of refunds).
+| Milestone | Key Files | Verified Result |
+|---|---|---|
+| **M1 — Data Quality** | `src/01_clean_data.py`, `outputs/m1_audit_log.csv`, `outputs/orders_clean.parquet` | `340,249` raw (`102,224` UTC) → `335,647` clean unique (`917` test + `3,685` dup removed, `app > legacy_pos`); `17,710` UTC→IST night fixes; `1,357` lagged night refunds linked (+6h lag). |
+| **M2 — Unit Economics** | `src/02_unit_economics.py`, `outputs/margin_summary.csv`, `outputs/margin_breakeven.csv`, `outputs/store_night_ledger.csv` | `896` store-nights (`16 × 56`) × `₹2,300` = **`₹20,60,800`** exact (`0` zero-order). Night CM **`−₹21.52/ord`** gross (`−₹24.36` after 22% refund reversal; `−₹34.44` if 100% absorbed). Day CM **`+₹97.17/ord`** since launch. |
+| **M3 — 12 Questions (SQL)** | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `outputs/m3_answer_table.csv` | Single-source DuckDB SQL aligned to `questions.md` (`Q01–Q12`): `316,981` delivered (16w), `16.89%` night share, `85.72%` night repeat, `2.72%` vs `1.81%` GMV refund rate, worst city **`Hyderabad (−₹52.14)`**. |
+| **M4 — Experiment** | `src/04_experiment.py`, `outputs/experiment_*.csv` | SRM PASS (`p = 0.339`). Zero conversion (`p = 0.377`) & zero AOV (`p = 0.707`) lift. **`+14.85%`** headline lift decayed **`−4.26 pp/wk`** to **`−0.03%`** (Wk 8). SUTVA-clean Variable CM dropped **`₹61.99 → ₹37.26/ord`**. |
+| **M5 — Live Dashboard** | `app.py`, `src/dashboard_theme.py`, `.streamlit/config.toml` | Login-free dark **Obsidian + Crimson** Streamlit dashboard with fixed left navigation rail (6 pages), 4 equal KPI cards, global filters, crisp spacing, and precomputed fast reads. |
+| **M6 — 1-Page CFO Memo** | `src/06_generate_cfo_pdf.py`, `docs/cfo_memo.md`, `docs/cfo_memo_and_report.pdf` | Visually inspected **strictly 1-page A4 PDF** (`pages=1`): Decision, KPI strip, 3 quantified evidences, 2 embedded charts, risks & mitigations, and 90-day plan. |
+| **M7 — AI Judgment** | `docs/ai_judgment.md` | Full record of AI usage, inline assertions, pandas vs DuckDB reconciliation, and **7 concrete mistakes/data traps caught & fixed**. |
+| **Bonus (+30 pts)** | `src/05_bonus_analysis.py`, `outputs/bonus_*.csv`, `app.py` (*Bonus & AI* tab) | **DiD Halo Check:** `−0.053` day ord/user (`p = 0.089`, no daytime halo). **4-Wk OLS Forecast** (`2026-11-23 → 2026-12-20`): **`13,766` orders** (`~492/night`, `MAPE 2.95%`). **Ask the Data:** safe read-only `SELECT`-only DuckDB SQL (`LIMIT 200`). |
 
 ![Zippto Night Owl — M1 Data Quality & M2 Unit Economics Summary](docs/sample_m1_m2_summary.png)
 
-### Step 3 — M3: 12 Official Business Questions in DuckDB SQL (`sql/m3_12_questions.sql` + `src/03_questions_12.py`)
-One single SQL file acts as the **single source of truth**, aligned strictly to `questions.md` definitions (`Night = 00:00–03:59 IST`, `Since launch >= 2026-09-28 00:00 IST`, delivered orders for core metrics, linked negative refund rows, night store cost incl. zero-order nights). Exported to [`outputs/m3_answer_table.csv`](outputs/m3_answer_table.csv):
+---
+
+## Official M3 Answers Summary (`questions.md` — `v1.1`)
 
 | ID | Metric / Question | Verified Answer |
 |---|---|---|
@@ -55,39 +45,37 @@ One single SQL file acts as the **single source of truth**, aligned strictly to 
 | **Q11** | Raw UTC timestamp rows | **`102,224`** (`30.04%`) |
 | **Q12** | Experiment night orders/user lift | **`+14.85%`** (`0.7467` vs `0.6501`) |
 
-### Step 4 — M4: Free Delivery A/B Experiment Readout (`src/04_experiment.py`)
-Evaluated across all **`42,000` randomized customers (Intent-to-Treat)** (`20,902` control vs `21,098` free_delivery):
-- **Integrity checks ([`outputs/experiment_balance.csv`](outputs/experiment_balance.csv)):** SRM **PASS** (`p = 0.339`), city balance **PASS** (`p = 0.493`), pre-launch orders/GMV/CM balanced (`p > 0.48`). *Honest nuance:* `tenure_days` (`p = 0.009`, 3d) and `pre_active` (`p = 0.002`, +1.0 pp) show tiny statistical differences.
-- **Treatment effects ([`outputs/experiment_summary.csv`](outputs/experiment_summary.csv)):**
-  - Night conversion: `21.53%` vs `21.18%` (`+1.67%`, `p = 0.377`, **NS** — zero new-adopter lift!)
-  - Night AOV: `₹475.54` vs `₹474.54` (`+0.21%`, `p = 0.707`, **NS** — zero basket lift!)
-  - **SUTVA-clean Variable CM / order:** **`₹37.26` vs `₹61.99`** (**`−₹24.73/ord, −39.9%, p ≈ 0`**) — literally gave away the ₹25 delivery fee!
-  - Day-order spillover: `+0.95%` (`p = 0.275`, **NS**).
-- **Novelty decay test ([`outputs/experiment_weekly.csv`](outputs/experiment_weekly.csv)):** Linear slope **`−4.26 pp/week`** (`R² = 0.814, p = 0.0022`):
-  - Wk 1 **`+36.6%`** → Wk 2 **`+27.2%`** → Wk 3 **`+12.1%`** → Wk 4 **`+14.4%`** → Wk 5 **`+10.2%`** → Wk 6 **`+12.5%`** → Wk 7 **`+7.5%` (NS)** → Wk 8 **`−0.03%` (`p = 0.994`)**.
-
 ---
 
-## Repository Contents (M1–M4 Pushed)
+## Complete Repository Structure
 
 ```text
 zippto-night-owl-analytics/
 ├── .gitignore                        # Excludes raw data/ CSVs
-├── README.md                         # Project summary & M1–M4 results
+├── .streamlit/
+│   └── config.toml                   # Dark Obsidian + Crimson Streamlit theme
+├── README.md                         # Complete submission guide (this file)
 ├── requirements.txt                  # Python dependencies
+├── app.py                            # M5 — 6-page Streamlit executive dashboard
 ├── docs/
+│   ├── ai_judgment.md                # M7 — AI usage, checks & 7 mistakes caught
+│   ├── cfo_memo.md                   # M6 — Markdown source for 1-page memo
+│   ├── cfo_memo_and_report.pdf       # M6 — Strictly 1-page CFO memo PDF
 │   ├── sample_m1_m2_summary.png      # M1 & M2 visual summary
 │   └── sample_m3_m4_summary.png      # M3 & M4 visual summary
 ├── sql/
-│   └── m3_12_questions.sql           # Single source of truth (DuckDB SQL)
+│   └── m3_12_questions.sql           # M3 — Single source of truth (DuckDB SQL)
 ├── src/
 │   ├── 01_clean_data.py              # M1 — Data cleaning & audit pipeline
 │   ├── 02_unit_economics.py          # M2 — Unit economics, ledger & breakeven
-│   ├── 03_questions_12.py            # M3 — Runs sql/m3_12_questions.sql
-│   └── 04_experiment.py              # M4 — SRM, balance, Welch/z-tests & novelty
+│   ├── 03_questions_12.py            # M3 — Executes sql/m3_12_questions.sql
+│   ├── 04_experiment.py              # M4 — SRM, balance, Welch/z-tests & novelty
+│   ├── 05_bonus_analysis.py          # Bonus — DiD halo & 4-week OLS forecast
+│   ├── 06_generate_cfo_pdf.py        # M6 — Builds strictly 1-page PDF memo
+│   └── dashboard_theme.py            # M5 — Modular CSS tokens & Plotly helpers
 └── outputs/
-    ├── m1_audit_log.csv              # M1 step-by-step audit log
-    ├── orders_clean.parquet          # M1 clean unique orders
+    ├── m1_audit_log.csv              # M1 audit trail
+    ├── orders_clean.parquet          # M1 clean unique orders (all statuses kept)
     ├── orders_economics.parquet      # M2 order-level unit economics
     ├── margin_summary.csv            # M2 CM/order by city & hour band
     ├── margin_breakeven.csv          # M2 breakeven by city & fee regime
@@ -95,16 +83,22 @@ zippto-night-owl-analytics/
     ├── m3_answer_table.csv           # M3 official answer table (questions.md)
     ├── questions_12_answers.csv      # M3 compact summary table
     ├── questions_12_detail.json      # M3 full SQL text & result rows
-    ├── experiment_balance.csv        # M4 SRM & balance checks
+    ├── experiment_balance.csv        # M4 SRM & randomization balance checks
     ├── experiment_summary.csv        # M4 ITT treatment effects & 95% CIs
     ├── experiment_weekly.csv         # M4 weekly novelty decay series
-    └── experiment_city.csv           # M4 city-level experiment summary
+    ├── experiment_city.csv           # M4 city-level experiment summary
+    ├── bonus_halo.csv                # Bonus — DiD halo/cannibalization summary
+    ├── bonus_halo_weekly.csv         # Bonus — Parallel trends weekly series
+    ├── bonus_forecast.csv            # Bonus — 28-day daily forecast + 95% PI
+    └── bonus_forecast_meta.json      # Bonus — Forecast accuracy & metadata
 ```
 
-## How to Reproduce Locally
+---
 
-1. Place raw `v1.1` files inside `data/` (excluded from Git via `.gitignore`).
-2. Run M1–M4:
+## Quickstart (Reproduce Everything Locally)
+
+1. Place the raw `v1.1` dataset files inside `data/` (excluded from Git via `.gitignore`).
+2. Run the full pipeline & launch the dashboard:
 
 ```bash
 pip install -r requirements.txt
@@ -112,12 +106,29 @@ python src/01_clean_data.py
 python src/02_unit_economics.py
 python src/03_questions_12.py
 python src/04_experiment.py
+python src/05_bonus_analysis.py
+python src/06_generate_cfo_pdf.py
+streamlit run app.py
 ```
 
 ---
 
-## Next Milestones (Upcoming Pushes)
-- **M5:** Live Obsidian & Crimson Streamlit dashboard (`app.py`)
-- **M6:** Strictly 1-page executive CFO Memo PDF
-- **M7:** AI judgment, verification & mistakes-caught log
-- **Bonus:** Day-order halo DiD, 4-week OLS demand forecast & safe read-only SQL tab
+## Deploy Permanently on Streamlit Community Cloud
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Click **New app** → choose **`teja866/zippto-night-owl-analytics`**, branch **`main`**, main file **`app.py`**.
+3. Click **Deploy** — no secrets or raw CSVs needed because the app reads precomputed `outputs/`.
+
+---
+
+## 20-Minute Walkthrough Cheat-Sheet
+
+| Minute | Topic | Where to Show | Core Takeaway |
+|---|---|---|---|
+| 0–2 | Executive Verdict | `docs/cfo_memo_and_report.pdf` | Do NOT roll out free delivery; keep ₹25 fee in Bengaluru & Mumbai |
+| 2–5 | Data Quality (M1) | `src/01_clean_data.py` + `Data Quality` tab | `17,710` TZ fixes, `917` test, `3,685` dups, 6h refund lag |
+| 5–8 | Unit Economics (M2) | `src/02_unit_economics.py` + `Unit Economics` tab | `+₹48.71` variable vs `−₹21.52` full CM; `Hyderabad −₹52.14` |
+| 8–11 | 12 Questions (M3) | `sql/m3_12_questions.sql` + `12 Questions` tab | `85.72%` repeat, `2.72%` vs `1.81%` GMV refund rate |
+| 11–15 | Experiment (M4) | `src/04_experiment.py` + `Experiment` tab | SRM pass, novelty decay `+36.6% → −0.03%`, `−₹24.73` var CM |
+| 15–17 | Bonus Analyses | `src/05_bonus_analysis.py` + `Bonus & AI` tab | No halo (`p = 0.089`), `13.8k` 4-wk forecast, safe read-only SQL |
+| 17–20 | AI Judgment (M7) | `docs/ai_judgment.md` | Dual-engine verification + 7 concrete bugs/traps caught |
