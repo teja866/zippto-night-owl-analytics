@@ -283,8 +283,8 @@ def build_page1_cfo_memo(pdf: ReportPDF, c1_path: Path, c2_path: Path) -> None:
     pdf.set_text_color(148, 163, 184)
     pdf.cell(
         0, 5,
-        f"TO: Chief Financial Officer   |   FROM: {AUTHOR_NAME}   |   "
-        "WINDOW: 3 Aug - 22 Nov 2026 (IST)   |   SCOPE: 335,647 Clean Orders",
+        f"AUTHOR: {AUTHOR_NAME}   |   WINDOW: 3 Aug - 22 Nov 2026 (IST)   |   "
+        "SCOPE: 335,647 Clean Orders   |   GitHub: teja866",
         new_x="LMARGIN", new_y="NEXT",
     )
     pdf.set_fill_color(34, 211, 238)
