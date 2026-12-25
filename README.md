@@ -1,6 +1,9 @@
 # Zippto Night Owl Analytics — Complete Round 2 Submission (`v1.1`)
 
-End-to-end profitability, data quality, official DuckDB SQL answers (`questions.md`), A/B experiment readout, strictly 1-page CFO memo PDF, M7 AI judgment log, Bonus analyses, and live dark-mode **Streamlit** dashboard for **Zippto Night Owl** (`00:00–03:59 IST`, Dataset **`v1.1`**, `2026-08-03 → 2026-11-22 IST`, launch `2026-09-28`).
+End-to-end profitability, data quality, official DuckDB SQL answers (`questions.md`), A/B experiment readout, **4-page executive report PDF (Page 1 = strictly 1-page CFO memo)**, M7 AI judgment log, Bonus analyses, and live dark-mode **Streamlit** dashboard for **Zippto Night Owl** (`00:00–03:59 IST`, Dataset **`v1.1`**, `2026-08-03 → 2026-11-22 IST`, launch `2026-09-28`).
+
+[![Live Streamlit Dashboard](https://img.shields.io/badge/Live%20Dashboard-Streamlit%20Cloud-E50914?style=for-the-badge&logo=streamlit&logoColor=white)](https://zippto-night-owl-analytics-5kapqj6enz9ibzahpvl9u3.streamlit.app/)
+[![Public Report PDF](https://img.shields.io/badge/Report%20PDF-4--Page%20Memo%20%26%20Q01--Q12-0F172A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/teja866/zippto-night-owl-analytics/blob/main/docs/cfo_memo_and_report.pdf)
 
 > **Executive Verdict:** **Do NOT roll out Free Night Delivery.** Keep Night Owl selective with a **₹25 delivery fee**:
 > - Blended night CM is **`−₹21.52/order`** vs Day **`+₹97.17/order`** since launch — driven by `₹2,300/store-night` fixed cost (variable CM is **`+₹48.71/order`** before fixed store cost).
@@ -15,9 +18,10 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 
 **Zippto**, a 10-minute grocery app, launched midnight-to-4 AM (`00:00–03:59 IST`) delivery across 4 cities (`Bengaluru`, `Mumbai`, `Gurugram`, `Hyderabad`) 8 weeks ago and waived the delivery fee for a random half of users. The CFO thinks nights burn cash; Growth says they build a habit. This repository settles the question end-to-end with cleaned data, DuckDB SQL, unit economics, an A/B experiment readout, a strictly 1-page CFO memo PDF, and a live login-free Streamlit dashboard.
 
+- **Live Dashboard (Public, No Login):** [Open Zippto Night Owl Dashboard](https://zippto-night-owl-analytics-5kapqj6enz9ibzahpvl9u3.streamlit.app/)
 - **Official Dataset (`v1.1`, ~340k raw rows / 16 weeks):** [Download ZIP](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip)
 - **Official 12 Business Questions:** [View `zippto_12_questions.txt`](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797841249760-zippto_12_questions.txt)
-- **Public 1-Page CFO Memo & Report PDF:** [`docs/cfo_memo_and_report.pdf`](docs/cfo_memo_and_report.pdf)
+- **Public 4-Page Report & 1-Page CFO Memo PDF:** [`docs/cfo_memo_and_report.pdf`](docs/cfo_memo_and_report.pdf) *(Page 1 = CFO Memo, Pages 2–4 = M1/M2, Q01–Q12, M4, Bonus & M7)*
 - **Single-Source SQL Queries (M3):** [`sql/m3_12_questions.sql`](sql/m3_12_questions.sql)
 - **M7 AI Judgment Log:** [`docs/ai_judgment.md`](docs/ai_judgment.md)
 
@@ -64,7 +68,7 @@ pip install -r requirements.txt
 | **M3 — 12 Questions (SQL)** | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `data/processed/m3_answer_table.csv` | Single-source DuckDB SQL aligned to `questions.md` (`Q01–Q12`): `316,981` delivered (16w), `16.89%` night share, `85.72%` night repeat, `2.72%` vs `1.81%` GMV refund rate, worst city **`Hyderabad (−₹52.14)`**. |
 | **M4 — Experiment** | `src/04_experiment.py`, `data/processed/experiment_*.csv` | SRM PASS (`p = 0.339`). Zero conversion (`p = 0.377`) & zero AOV (`p = 0.707`) lift. **`+14.85%`** headline lift decayed **`−4.26 pp/wk`** to **`−0.03%`** (Wk 8). SUTVA-clean Variable CM dropped **`₹61.99 → ₹37.26/ord`**. |
 | **M5 — Live Dashboard** | `streamlit/app.py`, `streamlit/dashboard_theme.py`, `app.py` (Cloud launcher), `.streamlit/config.toml` | Login-free dark **Obsidian + Crimson** Streamlit dashboard with fixed left navigation rail (6 pages), 4 equal KPI cards, global filters, crisp spacing, and precomputed fast reads. |
-| **M6 — 1-Page CFO Memo** | `src/06_generate_cfo_pdf.py`, `docs/cfo_memo.md`, `docs/cfo_memo_and_report.pdf` | Visually inspected **strictly 1-page A4 PDF** (`pages=1`): Decision, KPI strip, 3 quantified evidences, 2 embedded charts, risks & mitigations, and 90-day plan. |
+| **M6 — CFO Memo & Report** | `src/06_generate_cfo_pdf.py`, `docs/cfo_memo.md`, `docs/cfo_memo_and_report.pdf` | Visually inspected **4-page A4 PDF** (`pages=4`): **Page 1 = strictly 1-page CFO Memo**; **Pages 2–4** = M1 Audit, M2 Unit Economics, Q01–Q12 Answer Table, M4 Experiment, Bonus & M7. |
 | **M7 — AI Judgment** | `docs/ai_judgment.md` | Full record of AI usage, inline assertions, pandas vs DuckDB reconciliation, and **7 concrete mistakes/data traps caught & fixed**. |
 | **Bonus (+30 pts)** | `src/05_bonus_analysis.py`, `data/processed/bonus_*.csv`, `streamlit/app.py` (*Bonus & AI* tab) | **DiD Halo Check:** `−0.053` day ord/user (`p = 0.089`, no daytime halo). **4-Wk OLS Forecast** (`2026-11-23 → 2026-12-20`): **`13,766` orders** (`~492/night`, `MAPE 2.95%`). **Ask the Data:** safe read-only `SELECT`-only DuckDB SQL (`LIMIT 200`). |
 
@@ -218,7 +222,7 @@ streamlit run streamlit/app.py    # or: streamlit run app.py
 | **12 questions (M3)** | 20 | ✅ Complete | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `data/processed/m3_answer_table.csv` |
 | **Experiment analysis (M4)** | 20 | ✅ Complete | `src/04_experiment.py`, `data/processed/experiment_*.csv`, *Experiment* tab |
 | **Dashboard (M5)** | 12 | ✅ Complete | `streamlit/app.py` (login-free, 6 pages, global filters & drill-downs) |
-| **CFO memo (M6)** | 10 | ✅ Complete | `docs/cfo_memo_and_report.pdf` (strictly 1 page A4) |
+| **CFO memo (M6)** | 10 | ✅ Complete | `docs/cfo_memo_and_report.pdf` (Page 1 = 1-page memo; Pages 2–4 = full report) |
 | **AI judgment (M7)** | 8 | ✅ Complete | `docs/ai_judgment.md` (verification + 7 concrete bugs/traps caught) |
 | **Bonus analyses** | +30 | ✅ Complete | `src/05_bonus_analysis.py` (DiD halo + 4-wk OLS forecast) + safe SQL chat |
 
