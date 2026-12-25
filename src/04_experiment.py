@@ -3,7 +3,7 @@ M4 — Experiment Readout: `free_delivery` vs `control` (Night Owl).
 
 What this script does (and why):
 1. Loads ALL 42,000 randomized customers (Intent-to-Treat denominator) and
-   `outputs/orders_economics.parquet`.
+   `data/processed/orders_economics.parquet`.
 2. Checks experiment integrity BEFORE trusting any lift:
    - Sample Ratio Mismatch (SRM) chi-square test vs 50/50 split.
    - Randomization / covariate balance on city, signup tenure, and pre-launch
@@ -17,10 +17,10 @@ What this script does (and why):
      BOTH groups inside the same store-nights, variable CM is the cleaner causal metric.
 4. Tests for a **novelty effect** across launch weeks 1-8 (lift decay & slope test).
 5. Exports CSVs for the dashboard and CFO memo:
-   - `outputs/experiment_balance.csv`
-   - `outputs/experiment_summary.csv`
-   - `outputs/experiment_weekly.csv`
-   - `outputs/experiment_city.csv`
+   - `data/processed/experiment_balance.csv`
+   - `data/processed/experiment_summary.csv`
+   - `data/processed/experiment_weekly.csv`
+   - `data/processed/experiment_city.csv`
 
 Usage:
     python src/04_experiment.py
@@ -36,14 +36,15 @@ import pandas as pd
 from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 DEFAULT_EXTERNAL_DATA = Path(r"D:\Users\Teja\Downloads\zippto_night_owl_v1")
 LAUNCH_DATE = pd.Timestamp("2026-09-28")
 
 
 def resolve_data_dir() -> Path:
     env_dir = os.environ.get("ZIPPTO_DATA_DIR")
-    for path in [Path(env_dir) if env_dir else None, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
+    for path in [Path(env_dir) if env_dir else None, RAW_DATA_DIR, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
         if path and (path / "customers.csv").exists():
             return path
     raise FileNotFoundError("Could not find customers.csv / experiment_assignment.csv.")

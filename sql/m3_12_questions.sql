@@ -1,18 +1,18 @@
 -- ============================================================================
 -- M3: Zippto Night Owl — The 12 Official Business Questions (DuckDB SQL)
--- Source definitions: data/questions.md (v1.1)
+-- Source definitions: data/raw/questions.md (v1.1)
 --
 -- Shared definitions:
 --   * Night        = orders placed 00:00–03:59 IST (`is_night = TRUE`).
 --   * Day          = all other hours (`is_night = FALSE`).
 --   * Since launch = `date_ist >= '2026-09-28'` (Week 9+, 56 nights).
---   * Core table   = `orders` (`outputs/orders_economics.parquet`):
+--   * Core table   = `orders` (`data/processed/orders_economics.parquet`):
 --       cleaned, test removed, deduplicated (app > legacy_pos),
 --       canonical cities, IST timestamps, linked `-R` refund rows.
---   * Audit table  = `m1_audit` (`outputs/m1_audit_log.csv`) for raw counts.
---   * Ledger table = `store_night_ledger` (`outputs/store_night_ledger.csv`)
+--   * Audit table  = `m1_audit` (`data/processed/m1_audit_log.csv`) for raw counts.
+--   * Ledger table = `store_night_ledger` (`data/processed/store_night_ledger.csv`)
 --       for Rs 2,300/store-night fixed cost incl. zero-order store-nights.
---   * Exp users    = `experiment_users` (`data/experiment_assignment.csv`, 42k).
+--   * Exp users    = `experiment_users` (`data/raw/experiment_assignment.csv`, 42k).
 -- ============================================================================
 
 -- Q01: How many delivered orders are there after cleaning (all 16 weeks)?

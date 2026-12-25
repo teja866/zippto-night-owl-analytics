@@ -2,7 +2,7 @@
 M2 — Unit Economics & Margin Analysis for Zippto Night Owl.
 
 What this script does (and why):
-1. Reads `outputs/orders_clean.parquet` and `cost_sheet.json`.
+1. Reads `data/processed/orders_clean.parquet` and `data/raw/cost_sheet.json`.
 2. Builds the full store-night ledger across all night-enabled stores (16) and
    all nights in the launch window (2026-09-28 to 2026-11-22 = 56 nights = 896
    store-nights), explicitly guarding against zero-order nights.
@@ -13,10 +13,10 @@ What this script does (and why):
    and also reports refund-adjusted CM (using linked `-R` refund rows) PLUS a
    conservative sensitivity where Zippto absorbs 100% of refunded GMV.
 4. Outputs:
-   - `outputs/orders_economics.parquet` (order-level unit economics for app & M3/M4)
-   - `outputs/margin_summary.csv` (CM per order by city & hour band)
-   - `outputs/margin_breakeven.csv` (orders/store-night vs breakeven by city & fee)
-   - `outputs/store_night_ledger.csv` (store-night allocation ledger)
+   - `data/processed/orders_economics.parquet` (order-level unit economics for app & M3/M4)
+   - `data/processed/margin_summary.csv` (CM per order by city & hour band)
+   - `data/processed/margin_breakeven.csv` (orders/store-night vs breakeven by city & fee)
+   - `data/processed/store_night_ledger.csv` (store-night allocation ledger)
 
 Usage:
     python src/02_unit_economics.py
@@ -32,7 +32,8 @@ import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 DEFAULT_EXTERNAL_DATA = Path(r"D:\Users\Teja\Downloads\zippto_night_owl_v1")
 
 LAUNCH_START = pd.Timestamp("2026-09-28").date()
@@ -41,7 +42,7 @@ LAUNCH_END = pd.Timestamp("2026-11-22").date()
 
 def resolve_data_dir() -> Path:
     env_dir = os.environ.get("ZIPPTO_DATA_DIR")
-    for path in [Path(env_dir) if env_dir else None, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
+    for path in [Path(env_dir) if env_dir else None, RAW_DATA_DIR, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
         if path and (path / "cost_sheet.json").exists():
             return path
     raise FileNotFoundError("Could not find cost_sheet.json.")

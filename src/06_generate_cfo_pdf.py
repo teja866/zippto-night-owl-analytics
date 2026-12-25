@@ -2,7 +2,7 @@
 M6 — Generate Strictly 1-Page Executive CFO Memo PDF (`docs/cfo_memo_and_report.pdf`).
 
 Builds two compact high-DPI charts (city pricing regime CM/order & weekly novelty decay)
-from `outputs/` CSVs, embeds them cleanly into a 1-page A4 executive memo using fpdf2,
+from `data/processed/` CSVs, embeds them cleanly into a 1-page A4 executive memo using fpdf2,
 and asserts `pdf.page_no() == 1` so it is guaranteed strictly 1 page.
 
 Usage:
@@ -21,7 +21,7 @@ import pandas as pd
 from fpdf import FPDF
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 DOCS_DIR = REPO_ROOT / "docs"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -87,7 +87,7 @@ def make_charts(tmp_dir: Path) -> tuple[Path, Path]:
 
 
 def build_pdf() -> Path:
-    tmp_dir = REPO_ROOT / "outputs" / "_tmp_memo"
+    tmp_dir = OUTPUT_DIR / "_tmp_memo"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     c1_path, c2_path = make_charts(tmp_dir)
 

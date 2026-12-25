@@ -15,20 +15,20 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 
 | Milestone | Key Files | Verified Result |
 |---|---|---|
-| **M1 — Data Quality** | `src/01_clean_data.py`, `outputs/m1_audit_log.csv`, `outputs/orders_clean.parquet` | `340,249` raw (`102,224` UTC) → `335,647` clean unique (`917` test + `3,685` dup removed, `app > legacy_pos`); `17,710` UTC→IST night fixes; `1,357` lagged night refunds linked (+6h lag). |
-| **M2 — Unit Economics** | `src/02_unit_economics.py`, `outputs/margin_summary.csv`, `outputs/margin_breakeven.csv`, `outputs/store_night_ledger.csv` | `896` store-nights (`16 × 56`) × `₹2,300` = **`₹20,60,800`** exact (`0` zero-order). Night CM **`−₹21.52/ord`** gross (`−₹24.36` after 22% refund reversal; `−₹34.44` if 100% absorbed). Day CM **`+₹97.17/ord`** since launch. |
-| **M3 — 12 Questions (SQL)** | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `outputs/m3_answer_table.csv` | Single-source DuckDB SQL aligned to `questions.md` (`Q01–Q12`): `316,981` delivered (16w), `16.89%` night share, `85.72%` night repeat, `2.72%` vs `1.81%` GMV refund rate, worst city **`Hyderabad (−₹52.14)`**. |
-| **M4 — Experiment** | `src/04_experiment.py`, `outputs/experiment_*.csv` | SRM PASS (`p = 0.339`). Zero conversion (`p = 0.377`) & zero AOV (`p = 0.707`) lift. **`+14.85%`** headline lift decayed **`−4.26 pp/wk`** to **`−0.03%`** (Wk 8). SUTVA-clean Variable CM dropped **`₹61.99 → ₹37.26/ord`**. |
-| **M5 — Live Dashboard** | `app.py`, `src/dashboard_theme.py`, `.streamlit/config.toml` | Login-free dark **Obsidian + Crimson** Streamlit dashboard with fixed left navigation rail (6 pages), 4 equal KPI cards, global filters, crisp spacing, and precomputed fast reads. |
+| **M1 — Data Quality** | `src/01_clean_data.py`, `data/processed/m1_audit_log.csv`, `data/processed/orders_clean.parquet` | `340,249` raw (`102,224` UTC) → `335,647` clean unique (`917` test + `3,685` dup removed, `app > legacy_pos`); `17,710` UTC→IST night fixes; `1,357` lagged night refunds linked (+6h lag). |
+| **M2 — Unit Economics** | `src/02_unit_economics.py`, `data/processed/margin_summary.csv`, `data/processed/margin_breakeven.csv`, `data/processed/store_night_ledger.csv` | `896` store-nights (`16 × 56`) × `₹2,300` = **`₹20,60,800`** exact (`0` zero-order). Night CM **`−₹21.52/ord`** gross (`−₹24.36` after 22% refund reversal; `−₹34.44` if 100% absorbed). Day CM **`+₹97.17/ord`** since launch. |
+| **M3 — 12 Questions (SQL)** | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `data/processed/m3_answer_table.csv` | Single-source DuckDB SQL aligned to `questions.md` (`Q01–Q12`): `316,981` delivered (16w), `16.89%` night share, `85.72%` night repeat, `2.72%` vs `1.81%` GMV refund rate, worst city **`Hyderabad (−₹52.14)`**. |
+| **M4 — Experiment** | `src/04_experiment.py`, `data/processed/experiment_*.csv` | SRM PASS (`p = 0.339`). Zero conversion (`p = 0.377`) & zero AOV (`p = 0.707`) lift. **`+14.85%`** headline lift decayed **`−4.26 pp/wk`** to **`−0.03%`** (Wk 8). SUTVA-clean Variable CM dropped **`₹61.99 → ₹37.26/ord`**. |
+| **M5 — Live Dashboard** | `streamlit/app.py`, `streamlit/dashboard_theme.py`, `app.py` (Cloud launcher), `.streamlit/config.toml` | Login-free dark **Obsidian + Crimson** Streamlit dashboard with fixed left navigation rail (6 pages), 4 equal KPI cards, global filters, crisp spacing, and precomputed fast reads. |
 | **M6 — 1-Page CFO Memo** | `src/06_generate_cfo_pdf.py`, `docs/cfo_memo.md`, `docs/cfo_memo_and_report.pdf` | Visually inspected **strictly 1-page A4 PDF** (`pages=1`): Decision, KPI strip, 3 quantified evidences, 2 embedded charts, risks & mitigations, and 90-day plan. |
 | **M7 — AI Judgment** | `docs/ai_judgment.md` | Full record of AI usage, inline assertions, pandas vs DuckDB reconciliation, and **7 concrete mistakes/data traps caught & fixed**. |
-| **Bonus (+30 pts)** | `src/05_bonus_analysis.py`, `outputs/bonus_*.csv`, `app.py` (*Bonus & AI* tab) | **DiD Halo Check:** `−0.053` day ord/user (`p = 0.089`, no daytime halo). **4-Wk OLS Forecast** (`2026-11-23 → 2026-12-20`): **`13,766` orders** (`~492/night`, `MAPE 2.95%`). **Ask the Data:** safe read-only `SELECT`-only DuckDB SQL (`LIMIT 200`). |
+| **Bonus (+30 pts)** | `src/05_bonus_analysis.py`, `data/processed/bonus_*.csv`, `streamlit/app.py` (*Bonus & AI* tab) | **DiD Halo Check:** `−0.053` day ord/user (`p = 0.089`, no daytime halo). **4-Wk OLS Forecast** (`2026-11-23 → 2026-12-20`): **`13,766` orders** (`~492/night`, `MAPE 2.95%`). **Ask the Data:** safe read-only `SELECT`-only DuckDB SQL (`LIMIT 200`). |
 
 ---
 
 ## Live Dashboard Pages (6-Page Streamlit App)
 
-Every screenshot below is captured directly from the live dark-mode **Obsidian + Crimson** Streamlit dashboard (`app.py`):
+Every screenshot below is captured directly from the live dark-mode **Obsidian + Crimson** Streamlit dashboard (`streamlit/app.py`):
 
 ### 1. Unit Economics (M2)
 Hour-by-hour contribution margin, city × fee-regime comparison, and the 16-store night-enabled economics ledger.
@@ -43,7 +43,7 @@ Weekly novelty decay cliff (`+36.6%` → `−0.03%`), ITT treatment effects with
 ![Experiment Page](docs/screenshots/04_experiment.png)
 
 ### 4. Data Quality & Audit Trail (M1)
-Row-by-row cleaning audit log (`outputs/m1_audit_log.csv`), clean status donut, and transparent rule summary.
+Row-by-row cleaning audit log (`data/processed/m1_audit_log.csv`), clean status donut, and transparent rule summary.
 ![Data Quality Page](docs/screenshots/05_data_quality.png)
 
 ### 5. Bonus Analyses, M7 AI Judgment & Read-Only SQL
@@ -84,60 +84,64 @@ DiD day-order halo check, 4-week OLS night demand forecast with 95% PI, M7 mista
 
 ```text
 zippto-night-owl-analytics/
-├── .gitignore                        # Excludes raw data/ CSVs
+├── .gitignore                        # Ignores data/raw/ CSVs (tracks data/processed/)
 ├── .streamlit/
-│   └── config.toml                   # Dark Obsidian + Crimson Streamlit theme
+│   └── config.toml                   # Dark Obsidian + Crimson Streamlit theme (root required)
 ├── README.md                         # Complete submission guide (this file)
 ├── requirements.txt                  # Python dependencies
-├── app.py                            # M5 — 6-page Streamlit executive dashboard
-├── docs/
-│   ├── ai_judgment.md                # M7 — AI usage, checks & 7 mistakes caught
-│   ├── cfo_memo.md                   # M6 — Markdown source for 1-page memo
-│   ├── cfo_memo_and_report.pdf       # M6 — Strictly 1-page CFO memo PDF
-│   ├── sample_m1_m2_summary.png      # M1 & M2 static summary graphic
-│   ├── sample_m3_m4_summary.png      # M3 & M4 static summary graphic
-│   └── screenshots/                  # Actual live Streamlit dashboard captures
-│       ├── 01_overview.png
-│       ├── 02_unit_economics.png
-│       ├── 03_12_questions.png
-│       ├── 04_experiment.png
-│       ├── 05_data_quality.png
-│       └── 06_bonus_ai.png
+├── app.py                            # Thin root launcher -> streamlit/app.py (Cloud compatible)
+├── data/
+│   ├── raw/                          # Raw v1.1 source CSVs & JSON (gitignored locally)
+│   └── processed/                    # Cleaned parquet & analysis-ready CSV/JSON tables
+│       ├── orders_clean.parquet      # M1 clean unique orders (all statuses kept)
+│       ├── orders_economics.parquet  # M2 order-level unit economics
+│       ├── m1_audit_log.csv          # M1 audit trail
+│       ├── margin_summary.csv        # M2 CM/order by city & hour band
+│       ├── margin_breakeven.csv      # M2 breakeven by city & fee regime
+│       ├── store_night_ledger.csv    # M2 896 store-night fixed cost ledger
+│       ├── m3_answer_table.csv       # M3 official answer table (questions.md)
+│       ├── questions_12_answers.csv  # M3 compact summary table
+│       ├── questions_12_detail.json  # M3 full SQL text & result rows
+│       ├── experiment_balance.csv    # M4 SRM & randomization balance checks
+│       ├── experiment_summary.csv    # M4 ITT treatment effects & 95% CIs
+│       ├── experiment_weekly.csv     # M4 weekly novelty decay series
+│       ├── experiment_city.csv       # M4 city-level experiment summary
+│       ├── bonus_halo.csv            # Bonus — DiD halo/cannibalization summary
+│       ├── bonus_halo_weekly.csv     # Bonus — Parallel trends weekly series
+│       ├── bonus_forecast.csv        # Bonus — 28-day daily forecast + 95% PI
+│       └── bonus_forecast_meta.json  # Bonus — Forecast accuracy & metadata
 ├── sql/
 │   └── m3_12_questions.sql           # M3 — Single source of truth (DuckDB SQL)
-├── src/
+├── src/                              # Numbered Python analytics pipeline
 │   ├── 01_clean_data.py              # M1 — Data cleaning & audit pipeline
 │   ├── 02_unit_economics.py          # M2 — Unit economics, ledger & breakeven
 │   ├── 03_questions_12.py            # M3 — Executes sql/m3_12_questions.sql
 │   ├── 04_experiment.py              # M4 — SRM, balance, Welch/z-tests & novelty
 │   ├── 05_bonus_analysis.py          # Bonus — DiD halo & 4-week OLS forecast
-│   ├── 06_generate_cfo_pdf.py        # M6 — Builds strictly 1-page PDF memo
+│   └── 06_generate_cfo_pdf.py        # M6 — Builds strictly 1-page PDF memo
+├── streamlit/                        # Streamlit dashboard app & theme helpers
+│   ├── app.py                        # M5 — 6-page Streamlit executive dashboard
 │   └── dashboard_theme.py            # M5 — Modular CSS tokens & Plotly helpers
-└── outputs/
-    ├── m1_audit_log.csv              # M1 audit trail
-    ├── orders_clean.parquet          # M1 clean unique orders (all statuses kept)
-    ├── orders_economics.parquet      # M2 order-level unit economics
-    ├── margin_summary.csv            # M2 CM/order by city & hour band
-    ├── margin_breakeven.csv          # M2 breakeven by city & fee regime
-    ├── store_night_ledger.csv        # M2 896 store-night fixed cost ledger
-    ├── m3_answer_table.csv           # M3 official answer table (questions.md)
-    ├── questions_12_answers.csv      # M3 compact summary table
-    ├── questions_12_detail.json      # M3 full SQL text & result rows
-    ├── experiment_balance.csv        # M4 SRM & randomization balance checks
-    ├── experiment_summary.csv        # M4 ITT treatment effects & 95% CIs
-    ├── experiment_weekly.csv         # M4 weekly novelty decay series
-    ├── experiment_city.csv           # M4 city-level experiment summary
-    ├── bonus_halo.csv                # Bonus — DiD halo/cannibalization summary
-    ├── bonus_halo_weekly.csv         # Bonus — Parallel trends weekly series
-    ├── bonus_forecast.csv            # Bonus — 28-day daily forecast + 95% PI
-    └── bonus_forecast_meta.json      # Bonus — Forecast accuracy & metadata
+└── docs/
+    ├── ai_judgment.md                # M7 — AI usage, checks & 7 mistakes caught
+    ├── cfo_memo.md                   # M6 — Markdown source for 1-page memo
+    ├── cfo_memo_and_report.pdf       # M6 — Strictly 1-page CFO memo PDF
+    ├── sample_m1_m2_summary.png      # M1 & M2 static summary graphic
+    ├── sample_m3_m4_summary.png      # M3 & M4 static summary graphic
+    └── screenshots/                  # Actual live Streamlit dashboard captures
+        ├── 01_overview.png
+        ├── 02_unit_economics.png
+        ├── 03_12_questions.png
+        ├── 04_experiment.png
+        ├── 05_data_quality.png
+        └── 06_bonus_ai.png
 ```
 
 ---
 
 ## Quickstart (Reproduce Everything Locally)
 
-1. Place the raw `v1.1` dataset files inside `data/` (excluded from Git via `.gitignore`).
+1. Place the raw `v1.1` dataset files inside `data/raw/` (excluded from Git via `.gitignore`).
 2. Run the full pipeline & launch the dashboard:
 
 ```bash
@@ -148,7 +152,7 @@ python src/03_questions_12.py
 python src/04_experiment.py
 python src/05_bonus_analysis.py
 python src/06_generate_cfo_pdf.py
-streamlit run app.py
+streamlit run streamlit/app.py    # or: streamlit run app.py
 ```
 
 ---
@@ -156,8 +160,8 @@ streamlit run app.py
 ## Deploy Permanently on Streamlit Community Cloud
 
 1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
-2. Click **New app** → choose **`teja866/zippto-night-owl-analytics`**, branch **`main`**, main file **`app.py`**.
-3. Click **Deploy** — no secrets or raw CSVs needed because the app reads precomputed `outputs/`.
+2. Click **New app** → choose **`teja866/zippto-night-owl-analytics`**, branch **`main`**, main file **`app.py`** (or **`streamlit/app.py`**).
+3. Click **Deploy** — no secrets or raw CSVs needed because the app reads precomputed `data/processed/`.
 
 ---
 

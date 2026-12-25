@@ -2,7 +2,7 @@
 M1 — Data Quality & Cleaning Pipeline for Zippto Night Owl.
 
 What this script does (and why):
-1. Loads raw CSVs from local `data/` (or ZIPPTO_DATA_DIR / Downloads fallback).
+1. Loads raw CSVs from local `data/raw/` (or ZIPPTO_DATA_DIR / Downloads fallback).
 2. Fixes mixed timezones: `legacy_pos` (ISO UTC 'Z') and `app` (DD-MM-YYYY HH:MM IST)
    are both converted to timezone-aware Asia/Kolkata (IST) BEFORE bucketing hours.
 3. Standardizes dirty city spellings into the 4 canonical cities.
@@ -12,8 +12,8 @@ What this script does (and why):
    and links every `-R` refund row back to its parent DELIVERED order to expose the 6-hour lag.
 7. Joins reference dimensions (stores, customers, experiment_assignment, rider costs).
 8. Writes:
-   - `outputs/orders_clean.parquet` (analysis-ready clean table)
-   - `outputs/m1_audit_log.csv` (step-by-step row & unique order_id audit trail)
+   - `data/processed/orders_clean.parquet` (analysis-ready clean table)
+   - `data/processed/m1_audit_log.csv` (step-by-step row & unique order_id audit trail)
 
 Usage:
     python src/01_clean_data.py
@@ -28,10 +28,11 @@ import numpy as np
 import pandas as pd
 
 # ---------------------------------------------------------------------------
-# Paths (never commit raw CSVs; point to local data/ or fallback folder)
+# Paths (never commit raw CSVs; point to local data/raw/ or fallback folder)
 # ---------------------------------------------------------------------------
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DEFAULT_EXTERNAL_DATA = Path(r"D:\Users\Teja\Downloads\zippto_night_owl_v1")
@@ -58,6 +59,7 @@ def resolve_data_dir() -> Path:
     env_dir = os.environ.get("ZIPPTO_DATA_DIR")
     candidates = [
         Path(env_dir) if env_dir else None,
+        RAW_DATA_DIR,
         REPO_ROOT / "data",
         DEFAULT_EXTERNAL_DATA,
     ]
@@ -65,7 +67,7 @@ def resolve_data_dir() -> Path:
         if path and (path / "orders.csv").exists():
             return path
     raise FileNotFoundError(
-        "Could not find orders.csv. Place raw files in data/ or set ZIPPTO_DATA_DIR."
+        "Could not find orders.csv. Place raw files in data/raw/ or set ZIPPTO_DATA_DIR."
     )
 
 

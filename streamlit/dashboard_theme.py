@@ -1,8 +1,8 @@
 """
-Reusable Obsidian & Crimson theme, CSS, and Plotly helper builders for `app.py`.
+Reusable Obsidian & Crimson theme, CSS, and Plotly helper builders for `streamlit/app.py`.
 
 Why split this out?
-- Keeps `app.py` concise and focused on data logic & storytelling during a 20-minute walkthrough.
+- Keeps `streamlit/app.py` concise and focused on data logic & storytelling during a 20-minute walkthrough.
 - Centralizes colors, card heights, and responsive rules in one place (no CSS sprawl).
 """
 

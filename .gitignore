@@ -1,6 +1,7 @@
-# Raw data must NOT be committed to GitHub
-data/
+# Raw data must NOT be committed to GitHub (keep data/processed/ tracked for Streamlit Cloud)
+data/raw/
 *.csv.bak
+_tmp_memo/
 
 # Python cache & virtual environments
 __pycache__/

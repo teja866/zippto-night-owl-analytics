@@ -6,10 +6,10 @@ Bonus Analysis (+30 pts):
    fit on post-launch settled weeks 3-8 to avoid Week 1-2 novelty bias, with 95% PI).
 
 Outputs:
-- `outputs/bonus_halo.csv`
-- `outputs/bonus_halo_weekly.csv`
-- `outputs/bonus_forecast.csv`
-- `outputs/bonus_forecast_meta.json`
+- `data/processed/bonus_halo.csv`
+- `data/processed/bonus_halo_weekly.csv`
+- `data/processed/bonus_forecast.csv`
+- `data/processed/bonus_forecast_meta.json`
 
 Usage:
     python src/05_bonus_analysis.py
@@ -26,13 +26,14 @@ import pandas as pd
 from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 DEFAULT_EXTERNAL_DATA = Path(r"D:\Users\Teja\Downloads\zippto_night_owl_v1")
 
 
 def resolve_data_dir() -> Path:
     env_dir = os.environ.get("ZIPPTO_DATA_DIR")
-    for path in [Path(env_dir) if env_dir else None, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
+    for path in [Path(env_dir) if env_dir else None, RAW_DATA_DIR, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
         if path and (path / "customers.csv").exists():
             return path
     raise FileNotFoundError("Could not find customers.csv.")

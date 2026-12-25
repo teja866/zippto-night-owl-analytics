@@ -5,14 +5,14 @@ What this script does (and why):
 1. Parses `sql/m3_12_questions.sql` directly so the SQL file is the SINGLE source of truth
    (no duplicated SQL drift between `.sql` and `.py`!).
 2. Registers:
-   - `orders`              -> `outputs/orders_economics.parquet`
-   - `m1_audit`            -> `outputs/m1_audit_log.csv`
-   - `store_night_ledger`  -> `outputs/store_night_ledger.csv`
-   - `experiment_users`    -> `data/experiment_assignment.csv`
+   - `orders`              -> `data/processed/orders_economics.parquet`
+   - `m1_audit`            -> `data/processed/m1_audit_log.csv`
+   - `store_night_ledger`  -> `data/processed/store_night_ledger.csv`
+   - `experiment_users`    -> `data/raw/experiment_assignment.csv`
 3. Exports:
-   - `outputs/m3_answer_table.csv`       (official answer table matching `questions.md`)
-   - `outputs/questions_12_answers.csv`  (kept synced for backward compatibility)
-   - `outputs/questions_12_detail.json`  (full SQL + result rows for `app.py`)
+   - `data/processed/m3_answer_table.csv`       (official answer table matching `questions.md`)
+   - `data/processed/questions_12_answers.csv`  (kept synced for backward compatibility)
+   - `data/processed/questions_12_detail.json`  (full SQL + result rows for `streamlit/app.py`)
 
 Usage:
     python src/03_questions_12.py
@@ -29,7 +29,8 @@ import duckdb
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "outputs"
+RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
+OUTPUT_DIR = REPO_ROOT / "data" / "processed"
 SQL_PATH = REPO_ROOT / "sql" / "m3_12_questions.sql"
 DEFAULT_EXTERNAL_DATA = Path(r"D:\Users\Teja\Downloads\1797833337810-zippto_night_owl_v1.1")
 
@@ -51,7 +52,7 @@ QUESTION_META = [
 
 def resolve_data_dir() -> Path:
     env_dir = os.environ.get("ZIPPTO_DATA_DIR")
-    for path in [Path(env_dir) if env_dir else None, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
+    for path in [Path(env_dir) if env_dir else None, RAW_DATA_DIR, REPO_ROOT / "data", DEFAULT_EXTERNAL_DATA]:
         if path and (path / "experiment_assignment.csv").exists():
             return path
     raise FileNotFoundError("Could not find experiment_assignment.csv.")
