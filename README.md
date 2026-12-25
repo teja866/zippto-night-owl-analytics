@@ -11,6 +11,50 @@ End-to-end profitability, data quality, official DuckDB SQL answers (`questions.
 
 ---
 
+## Problem Statement & Official Resources
+
+**Zippto**, a 10-minute grocery app, launched midnight-to-4 AM (`00:00–03:59 IST`) delivery across 4 cities (`Bengaluru`, `Mumbai`, `Gurugram`, `Hyderabad`) 8 weeks ago and waived the delivery fee for a random half of users. The CFO thinks nights burn cash; Growth says they build a habit. This repository settles the question end-to-end with cleaned data, DuckDB SQL, unit economics, an A/B experiment readout, a strictly 1-page CFO memo PDF, and a live login-free Streamlit dashboard.
+
+- **Official Dataset (`v1.1`, ~340k raw rows / 16 weeks):** [Download ZIP](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip)
+- **Official 12 Business Questions:** [View `zippto_12_questions.txt`](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797841249760-zippto_12_questions.txt)
+- **Public 1-Page CFO Memo & Report PDF:** [`docs/cfo_memo_and_report.pdf`](docs/cfo_memo_and_report.pdf)
+- **Single-Source SQL Queries (M3):** [`sql/m3_12_questions.sql`](sql/m3_12_questions.sql)
+- **M7 AI Judgment Log:** [`docs/ai_judgment.md`](docs/ai_judgment.md)
+
+---
+
+## Libraries & Installation (Notebook, Colab, or Any App)
+
+Use **Python 3.12+** (tested on Python `3.12.9`). All required packages are pinned as minimum versions in [`requirements.txt`](requirements.txt).
+
+### One-Line Install
+```bash
+# Full project (pipeline + SQL + charts + PDF + Streamlit dashboard)
+pip install -r requirements.txt
+
+# Or install directly in a Jupyter Notebook / Google Colab cell
+%pip install pandas>=2.2.0 numpy>=1.26.0 pyarrow>=15.0.0 duckdb>=1.0.0 scipy>=1.13.0 plotly>=5.22.0 matplotlib>=3.8.0 fpdf2>=2.7.9 streamlit>=1.36.0
+
+# Notebook / data-analysis only (skip dashboard & PDF generation)
+%pip install pandas>=2.2.0 numpy>=1.26.0 pyarrow>=15.0.0 duckdb>=1.0.0 scipy>=1.13.0 plotly>=5.22.0 matplotlib>=3.8.0
+```
+
+| Library | Version (`requirements.txt`) | Used For |
+|---|---|---|
+| **`pandas`** | `>=2.2.0` | Data cleaning, UTC→IST timezone parsing, joins, aggregations, unit economics |
+| **`numpy`** | `>=1.26.0` | Vectorized calculations, conditional bucketing, confidence intervals |
+| **`pyarrow`** | `>=15.0.0` | Fast Parquet read/write (`orders_clean.parquet`, `orders_economics.parquet`) |
+| **`duckdb`** | `>=1.0.0` | In-memory SQL engine executing `sql/m3_12_questions.sql` & safe read-only chat |
+| **`scipy`** | `>=1.13.0` | SRM chi-square test, Welch's t-tests, z-tests, OLS slope & p-values |
+| **`streamlit`** | `>=1.36.0` | Interactive dark-mode 6-page executive dashboard (`streamlit/app.py`) |
+| **`plotly`** | `>=5.22.0` | Interactive bar, donut, and trend/novelty charts in the dashboard |
+| **`matplotlib`** | `>=3.8.0` | Static high-DPI charts embedded in the CFO memo PDF & summary graphics |
+| **`fpdf2`** | `>=2.7.9` | Programmatic generation of strictly 1-page A4 `docs/cfo_memo_and_report.pdf` |
+
+*(If running in Jupyter/Colab, extract the dataset into `data/raw/` or set `ZIPPTO_DATA_DIR` before running the scripts in `src/`.)*
+
+---
+
 ## All Milestones Complete (M1–M7 + Bonus)
 
 | Milestone | Key Files | Verified Result |
@@ -162,6 +206,29 @@ streamlit run streamlit/app.py    # or: streamlit run app.py
 1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
 2. Click **New app** → choose **`teja866/zippto-night-owl-analytics`**, branch **`main`**, main file **`app.py`** (or **`streamlit/app.py`**).
 3. Click **Deploy** — no secrets or raw CSVs needed because the app reads precomputed `data/processed/`.
+
+---
+
+## Evaluation Checklist Coverage (100 Core + 30 Bonus pts)
+
+| Area | Points | Status | Where to Verify |
+|---|---|---|---|
+| **Data quality (M1)** | 12 | ✅ Complete | `src/01_clean_data.py`, `data/processed/m1_audit_log.csv`, *Data Quality* tab |
+| **Unit economics (M2)** | 18 | ✅ Complete | `src/02_unit_economics.py`, `data/processed/margin_summary.csv`, `store_night_ledger.csv` |
+| **12 questions (M3)** | 20 | ✅ Complete | `sql/m3_12_questions.sql`, `src/03_questions_12.py`, `data/processed/m3_answer_table.csv` |
+| **Experiment analysis (M4)** | 20 | ✅ Complete | `src/04_experiment.py`, `data/processed/experiment_*.csv`, *Experiment* tab |
+| **Dashboard (M5)** | 12 | ✅ Complete | `streamlit/app.py` (login-free, 6 pages, global filters & drill-downs) |
+| **CFO memo (M6)** | 10 | ✅ Complete | `docs/cfo_memo_and_report.pdf` (strictly 1 page A4) |
+| **AI judgment (M7)** | 8 | ✅ Complete | `docs/ai_judgment.md` (verification + 7 concrete bugs/traps caught) |
+| **Bonus analyses** | +30 | ✅ Complete | `src/05_bonus_analysis.py` (DiD halo + 4-wk OLS forecast) + safe SQL chat |
+
+---
+
+## Pre-Submission Summary ("What You Built, in 3 Lines")
+
+> Built an end-to-end Zippto Night Owl profitability & A/B experiment pipeline (`v1.1`, `340,249 → 335,647` clean rows via pandas + DuckDB SQL), fixing `17,710` UTC→IST shifts, `917` test orders, `3,685` duplicates, and `1,357` lagged night refunds.
+> Proved night orders lose **`−₹21.52/order`** blended (`₹2,300/store-night` fixed cost; **Hyderabad `−₹52.14` worst**), while free delivery's `+14.85%` lift decayed to **`−0.03%` by Week 8** (`−₹24.73/ord` var CM), recommending **no rollout** and a ₹25 fee in Bengaluru & Mumbai.
+> Delivered a strictly 1-page CFO memo PDF, M7 AI judgment log, DiD halo & 4-week OLS forecast, safe read-only SQL runner, and a login-free dark-mode 6-page Streamlit dashboard.
 
 ---
 
